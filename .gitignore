@@ -1,0 +1,20 @@
+# Gradle 缓存和构建产物
+.gradle/
+build/
+.intellijPlatform/
+
+# IntelliJ IDEA 本地配置
+.idea/
+*.iml
+
+# macOS 目录元数据
+.DS_Store
+
+# 本地签名文件和敏感配置
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+.env
+secrets.properties

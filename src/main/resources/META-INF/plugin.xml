@@ -1,0 +1,25 @@
+<idea-plugin url="https://github.com/YoungZz1k/Open-In-Grok-Build">
+    <id>youngzz1k.grokbuild.open</id>
+    <name>Open In Grok Build</name>
+    <vendor url="https://github.com/YoungZz1k">YoungZz1k</vendor>
+    <description><![CDATA[
+        <p>Open the current local source file at the primary caret in the Grok Build
+        Agents Window. Use Option+Shift+O on macOS or Alt+Shift+O on Windows.</p>
+        <p>在 Grok Build 当前会话右侧的文件卡片中打开已保存的本地源码，定位到 IDEA 主光标的行和列。
+        依赖默认搜索和跳行快捷键，macOS 需授予 IDEA 辅助功能权限。</p>
+    ]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="Open In Grok Build" displayType="BALLOON"/>
+        <actionPromoter implementation="youngzz1k.grokbuild.ShortcutPriority"/>
+    </extensions>
+    <actions>
+        <action id="youngzz1k.grokbuild.OpenFile" class="youngzz1k.grokbuild.OpenFileAction"
+                text="Open In Grok Build" description="在 Grok Build 文件卡片中定位到当前行和列">
+            <keyboard-shortcut keymap="$default" first-keystroke="alt shift O"/>
+            <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="alt shift O"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
