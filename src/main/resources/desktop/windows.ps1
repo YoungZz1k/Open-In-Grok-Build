@@ -84,6 +84,17 @@ function Find-Search {
     }
 }
 
+# 搜索框必须是绝对路径。结果可能只返回相对目录，打开后再核对卡片的完整路径。
+function Test-ResultPath([string]$label) {
+    if ($label -eq $path) { return $true }
+    $comparison = [StringComparison]::OrdinalIgnoreCase
+    if (!$label.StartsWith($name, $comparison)) { return $false }
+    $folder = $label.Substring($name.Length) -replace '^ ', ''
+    if (!$folder) { return $true }
+    if ([IO.Path]::IsPathRooted($folder)) { return $folder -eq $dir }
+    return $dir.EndsWith(('\' + $folder), $comparison)
+}
+
 function Confirm-Result {
     $focused = [AutomationElement]::FocusedElement
     $query = $search.GetCurrentPattern([ValuePattern]::Pattern).Current.Value
@@ -96,7 +107,7 @@ function Confirm-Result {
     foreach ($item in $items) {
         if ($item.Current.ControlType -notin @([ControlType]::ListItem, [ControlType]::MenuItem)) { continue }
         $label = $item.Current.Name.Replace('/','\')
-        if (!$item.Current.IsOffscreen -and $label -in @($path, "$name$dir", "$name $dir")) { return $true }
+        if (!$item.Current.IsOffscreen -and (Test-ResultPath $label)) { return $true }
     }
     return $false
 }

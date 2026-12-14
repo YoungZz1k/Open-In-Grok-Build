@@ -96,6 +96,15 @@ function jump(path, position) {
     }
     const name = path.slice(path.lastIndexOf('/') + 1)
     const dir = path.slice(0, path.lastIndexOf('/')) || '/'
+    // 绝对路径查询的结果可能显示工作区相对目录。按完整目录段比较，避免误认同名文件。
+    function matchesResult(text) {
+        if (text === path) return true
+        if (typeof text !== 'string' || !text.startsWith(name)) return false
+        const folder = text.slice(name.length).replace(/^ /, '')
+        if (folder.startsWith('/')) return folder === dir
+        // 工作区根目录文件没有目录标签。打开后仍需在卡片中确认完整路径。
+        return folder === '' || dir.endsWith('/' + folder)
+    }
     const isSearch = (el, role) => role === 'AXComboBox' &&
         ['搜索文件', 'Search files', '搜尋檔案'].includes(label(el))
     const isEditor = el => value(el, 'Role') === 'AXTextArea' && label(el) === name
@@ -127,7 +136,7 @@ function jump(path, position) {
             if (value(el, 'Role') !== 'AXMenuItem') return false
             const text = value(el, 'Value') || label(el)
             return value(search, 'Value') === path &&
-                [name + dir, name + ' ' + dir, path].includes(text) && value(el, 'Selected')
+                value(el, 'Selected') && matchesResult(text)
         }, 'FILE')
         key(36)
         delay(0.12)

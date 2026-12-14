@@ -54,7 +54,7 @@ final class GrokSidebar {
                     case "WINDOW" -> "未识别到 Grok Build 的 Agents 窗口，请先切换到本地会话。";
                     case "FOCUS" -> "窗口焦点已改变，本次跳转已停止。";
                     case "SEARCH" -> "未识别文件搜索框，请检查默认快捷键 " + (mac ? "⌘P" : "Ctrl+P") + "。";
-                    case "FILE" -> "未找到完全匹配的文件，请检查工作区及本地文件权限。";
+                    case "FILE" -> "未能核对搜索框里的选中项，已停止跳转。请检查搜索结果中的文件名和目录。";
                     case "EDITOR" -> "未确认目标文件卡片，请检查完整路径并切到源码编辑视图。";
                     case "LINE" -> "未确认行列跳转，请在文件卡片按 " + (mac ? "Control+G" : "Alt+G")
                         + " 并输入 " + position + "。";
